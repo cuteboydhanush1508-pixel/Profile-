@@ -1,0 +1,133 @@
+<!DOCTYPE html><html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dhanu Tech</title><!-- Bootstrap CSS -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+<!-- jQuery -->
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+<style>
+    body {
+        font-family: Arial, sans-serif;
+    }
+    header {
+        background: #0d6efd;
+        padding: 15px;
+    }
+    header h1 {
+        color: white;
+    }
+    .section-padding {
+        padding: 60px 20px;
+    }
+    .footer {
+        background: #0d6efd;
+        padding: 20px;
+        text-align: center;
+        color: white;
+    }
+    img.responsive-img {
+        width: 100%;
+        max-width: 500px;
+        border-radius: 10px;
+    }
+</style>
+
+</head>
+<body><!-- Navigation Bar --><nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+  <div class="container-fluid">
+    <a class="navbar-brand" href="#">Dhanu Tech</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+        <li class="nav-item"><a class="nav-link" href="#services">Services</a></li>
+        <li class="nav-item"><a class="nav-link" href="#contact">Contact Us</a></li>
+      </ul>
+    </div>
+  </div>
+</nav><!-- Home Section --><section id="home" class="section-padding text-center">
+    <h2>Welcome to Dhanu Tech</h2>
+    <p>Your trusted partner in modern technology solutions.</p>
+    <img src="https://source.unsplash.com/800x500/?technology,office" class="responsive-img" alt="Tech Image" />
+</section><!-- About Section --><section id="about" class="section-padding bg-light">
+    <div class="container">
+        <h2 class="text-center">About Us</h2>
+        <p class="text-center">Dhanu Tech is a professional technology company providing innovative solutions, digital products, and IT services.</p>
+    </div>
+</section><!-- Services Section --><section id="services" class="section-padding">
+    <div class="container text-center">
+        <h2>Our Services</h2>
+        <div class="row mt-4">
+            <div class="col-md-4">
+                <h4>Web Development</h4>
+                <p>Modern and responsive websites built professionally.</p>
+            </div>
+            <div class="col-md-4">
+                <h4>Software Solutions</h4>
+                <p>Custom-designed software products for your business.</p>
+            </div>
+            <div class="col-md-4">
+                <h4>Technical Support</h4>
+                <p>24/7 expert support for all technology needs.</p>
+            </div>
+        </div>
+    </div>
+</section><!-- Contact Section --><section id="contact" class="section-padding bg-light">
+    <div class="container">
+        <h2 class="text-center">Contact Us</h2>
+        <form id="contactForm" method="POST" action="https://api.web3forms.com/submit" class="mt-4">
+            <input type="hidden" name="access_key" value="YOUR_ACCESS_KEY_HERE"><div class="mb-3">
+            <label class="form-label">Your Name</label>
+            <input type="text" class="form-control" name="name" required>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Email</label>
+            <input type="email" class="form-control" name="email" required>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Message</label>
+            <textarea class="form-control" name="message" rows="4" required></textarea>
+        </div>
+
+        <button type="submit" class="btn btn-primary w-100">Submit</button>
+    </form>
+
+    <div id="formStatus" class="text-center mt-3"></div>
+</div>
+
+</section><!-- Footer --><div class="footer">
+    <p>© 2025 Dhanu Tech. All Rights Reserved.</p>
+</div><script>
+$(document).ready(function () {
+    $('#contactForm').on('submit', function (e) {
+        e.preventDefault();
+
+        var form = $(this);
+        var status = $('#formStatus');
+
+        $.ajax({
+            url: form.attr('action'),
+            method: 'POST',
+            data: form.serialize(),
+            dataType: 'json',
+            success: function (response) {
+                status.text('Message sent successfully!').css('color', 'green');
+                form.trigger('reset');
+            },
+            error: function () {
+                status.text('Failed to send message. Try again.').css('color', 'red');
+            }
+        });
+    });
+});
+</script></body>
+</html>
